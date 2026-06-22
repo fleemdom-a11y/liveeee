@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ถึงคุณเธออออ 💖</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e8,#fff0f7);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+color:#ff4f94;
+font-size:3rem;
+margin-bottom:20px;
+}
+
+p{
+font-size:1.3rem;
+max-width:700px;
+line-height:1.8;
+color:#555;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:1.2rem;
+cursor:pointer;
+transition:.3s;
+margin-top:25px;
+}
+
+.next{
+background:#ff5fa2;
+color:white;
+}
+
+.love{
+background:#52ff66;
+font-weight:bold;
+}
+
+.no{
+background:#ff7676;
+position:absolute;
+}
+
+.cat{
+font-size:120px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-15px);
+}
+}
+
+.heart{
+position:absolute;
+animation:floatUp linear forwards;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+#loveMeter{
+width:300px;
+height:30px;
+background:#eee;
+border-radius:50px;
+overflow:hidden;
+margin-top:20px;
+}
+
+#loveBar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff4f94,#ff85b8);
+transition:1s;
+}
+
+.final{
+font-size:4rem;
+color:#ff2d7a;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.08);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page active" id="page1">
+
+<div class="cat">🐱💖</div>
+
+<h1>ฮายยย คุณเธออออ 🥺</h1>
+
+<p id="typing1"></p>
+
+<button class="next" onclick="nextPage(2)">
+💌 เปิดข้อความ
+</button>
+
+</div>
+
+<div class="page" id="page2">
+
+<h1>มีอะไรจะบอก 🌷</h1>
+
+<p>
+ตั้งแต่มีคุณเธออออเข้ามาในชีวิต
+วันธรรมดาของเค้าก็พิเศษขึ้นทุกวันเลยนะ 💖
+</p>
+
+<button class="next" onclick="nextPage(3)">
+ต่อไป ✨
+</button>
+
+</div>
+
+<div class="page" id="page3">
+
+<h1>ความลับ 🤭</h1>
+
+<p>
+เค้าอาจจะไม่เก่งเรื่องพูดหวาน...
+แต่เค้าดีใจทุกครั้งที่ได้คุยกับคุณเธออออ 🥺💕
+</p>
+
+<button class="next" onclick="nextPage(4)">
+แล้วเธอล่ะ...
+</button>
+
+</div>
+
+<div class="page" id="page4">
+
+<h1>รักเค้ามั้ยยย 💖</h1>
+
+<div id="loveMeter">
+<div id="loveBar"></div>
+</div>
+
+<br>
+
+<button class="love" id="loveBtn">
+💚 รักที่สุดเลย
+</button>
+
+<button class="no" id="noBtn">
+🙈 ยังไม่บอก
+</button>
+
+</div>
+
+<div class="page" id="page5">
+
+<div class="final">
+💍💖
+</div>
+
+<h1>เย้~~</h1>
+
+<p>
+คุณเธออออ 💕<br><br>
+
+เค้าดีใจมากเลยนะ 🥺<br>
+ที่ได้รู้จักเธอ ❤️<br><br>
+
+ขอบคุณที่อยู่ด้วยกันเสมอ 🌷<br><br>
+
+จากวันนี้...<br>
+โดนเค้าจับเป็นแฟนแล้ววว 🤭💖
+
+</p>
+
+</div>
+
+<script>
+
+const intro =
+"เค้ามีเรื่องสำคัญมากกกก อยากบอกคุณเธออออ 🥺💖";
+
+let i=0;
+
+function typeWriter(){
+
+if(i<intro.length){
+
+document.getElementById("typing1").innerHTML += intro.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,60);
+
+}
+
+}
+
+typeWriter();
+
+function nextPage(page){
+
+document.getElementById("bgm").play();
+
+document.querySelectorAll(".page")
+.forEach(el=>el.classList.remove("active"));
+
+document.getElementById("page"+page)
+.classList.add("active");
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=
+(20+Math.random()*40)+"px";
+
+heart.style.animationDuration=
+(3+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+}
+
+setInterval(createHeart,250);
+
+let percent=0;
+
+const noBtn=document.getElementById("noBtn");
+
+const loveBtn=document.getElementById("loveBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x=Math.random()*
+(window.innerWidth-150);
+
+const y=Math.random()*
+(window.innerHeight-150);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+percent+=20;
+
+if(percent>100) percent=100;
+
+document.getElementById("loveBar")
+.style.width=percent+"%";
+
+loveBtn.style.transform=
+`scale(${1+percent/50})`;
+
+});
+
+loveBtn.onclick=()=>{
+
+nextPage(5);
+
+};
+
+</script>
+
+</body>
+</html>
